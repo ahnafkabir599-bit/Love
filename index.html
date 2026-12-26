@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Happy birthday, my love</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#6b1e35;--deep:#3d0f20;--rose:#eab8bd;--blush:#f7dcda;--cream:#fff8ef;--gold:#e8b86d;
+--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1rem/1.7 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--deep);background:radial-gradient(circle at 15% 10%,#f3c6c8,transparent 45%),radial-gradient(circle at 90% 45%,#f6d3c4,transparent 40%),var(--cream);overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;z-index:5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;color:var(--wine)}
+h2{font-size:clamp(2rem,7vw,3rem);margin-bottom:1.2rem}
+section{max-width:56rem;margin:auto;padding:4rem 1.2rem;text-align:center}
+.hero{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:1.4rem}
+h1{font-size:clamp(2.8rem,12vw,5.5rem);min-height:2.2em}
+.glass{background:#ffffff70;border:1px solid #ffffffc0;border-radius:1.4rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 40px #6b1e3518;padding:1.4rem}
+button{font:600 .95rem "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;border:1px solid var(--wine);border-radius:99px;padding:.75rem 1.3rem;min-height:44px;background:#fff9;color:var(--wine);transition:transform .25s,background .25s}
+button:hover{transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button.main,button[aria-pressed=true]{background:var(--wine);color:var(--cream)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+#note{margin-top:1.4rem;font:italic 500 1.45rem/1.5 var(--serif);min-height:8rem;display:grid;place-items:center}
+.in{animation:rise .7s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem}
+.cards article{text-align:left;padding:.9rem .9rem 1.3rem}
+.photo{aspect-ratio:4/3;border-radius:.9rem;overflow:hidden;background:linear-gradient(135deg,var(--blush),var(--rose));display:grid;place-items:center;font-size:3rem;color:var(--wine);margin-bottom:.8rem}
+.photo img{width:100%;height:100%;object-fit:cover}
+.js .reveal{opacity:0;transform:translateY(30px);transition:1s}
+.js .reveal.on{opacity:1;transform:none}
+dialog{border:0;background:none;width:100%;max-width:100%;height:100%;max-height:100%;padding:4rem 1rem 2rem;text-align:center;color:var(--deep);overflow:auto}
+dialog::backdrop{background:#3d0f20e8}
+.env{position:relative;width:min(20rem,90%);height:12rem;margin:3rem auto;background:var(--rose);border-radius:.6rem;perspective:800px}
+.env i{position:absolute;inset:0;background:var(--blush);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .9s}
+.env span{position:absolute;left:calc(50% - 1.8rem);top:5.6rem;width:3.6rem;height:3.6rem;border-radius:50%;background:var(--wine);color:var(--blush);display:grid;place-items:center;font-size:1.6rem;transition:.4s}
+.opening i{transform:rotateX(180deg)}.opening span{opacity:0}
+#letter{display:none;max-width:34rem;margin:0 auto;background:var(--cream);border-radius:.8rem;padding:2rem 1.4rem;text-align:left;font:500 1.3rem/1.6 var(--serif);animation:rise 1s both}
+#letter p{margin-bottom:1rem}#letter .row{font-size:1rem;margin-top:1.5rem}
+.close{position:fixed;top:1rem;right:1rem}
+.pulse{animation:pulse 1s 2}
+@keyframes pulse{50%{transform:scale(1.025);box-shadow:0 0 60px 20px #eab8bdaa}}
+#count{display:inline-block}.spin{animation:spin .8s}
+@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+#wish{display:none;margin-top:2rem;background:var(--deep);color:var(--cream);border-radius:1.6rem;padding:2.5rem 1.4rem;box-shadow:0 0 60px #e8b86d99}
+#wish h3{color:var(--blush);font-size:2.2rem;margin:1rem 0}
+.cake{font-size:5rem;filter:drop-shadow(0 0 24px var(--gold))}
+footer{padding:2rem 1rem 6rem;text-align:center;font:italic 1.3rem var(--serif)}
+button{position:relative;overflow:hidden}
+button::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#fff8,transparent);transform:skewX(-20deg);transition:left .7s}
+button:hover::after,button:focus-visible::after{left:130%}
+button:hover{box-shadow:0 8px 24px #b8405e55}
+button:active{transform:scale(.93)}
+.close{position:fixed}
+.hero>.main{animation:beat 1.8s ease-in-out infinite;font-size:1.05rem}
+@keyframes beat{0%,40%,100%{scale:1;box-shadow:0 0 0 0 #b8405e66}20%{scale:1.07;box-shadow:0 0 0 14px #b8405e00}}
+.hero p{animation:rise 1.4s 1s both}
+.heart{font-size:4rem;line-height:1;color:#b8405e;animation:float 3s ease-in-out infinite;text-shadow:0 0 30px #d9707f}
+.cake{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{translate:0 -12px}}
+.cards article{transition:opacity 1s,transform .5s,box-shadow .5s}
+.cards article:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 20px 45px #6b1e3535}
+.photo img{transition:transform .8s}.cards article:hover img{transform:scale(1.08)}
+.env{animation:float 2s ease-in-out infinite}
+#letter p{animation:rise 1s both}
+#letter p:nth-child(2){animation-delay:.4s}#letter p:nth-child(3){animation-delay:.8s}#letter p:nth-child(4){animation-delay:1.2s}#letter p:nth-child(5){animation-delay:1.6s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+<section class="hero">
+  <div class="heart" aria-hidden="true">♥</div>
+  <h1 id="title"></h1>
+  <p>Miles apart today, and you're still the first thing on my mind.</p>
+  <button class="main" id="openLetter">Open My Birthday Letter</button>
+</section>
+
+<section>
+  <h2>Open when…</h2>
+  <div class="row" id="whens"></div>
+  <div class="glass" id="note" aria-live="polite">Choose whichever one you need right now.</div>
+</section>
+
+<section>
+  <h2>Us, so far and someday</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section>
+  <h2>There's one more thing</h2>
+  <button class="main" id="wishBtn">One Last Wish</button>
+  <div id="wish" aria-live="polite">
+    <div class="cake" aria-hidden="true">🎂</div>
+    <h3 id="wishTitle"></h3>
+    <p id="wishText"></p><br>
+    <button id="replay">Replay Surprise</button>
+  </div>
+</section>
+</main>
+<footer>Made for you, with all of my heart.</footer>
+
+<dialog id="modal" aria-label="My birthday letter to you">
+  <button class="close" id="close">Close</button>
+  <div class="env" id="env" aria-hidden="true"><i></i><span>♥</span></div>
+  <div id="letter">
+    <div id="letterText"></div>
+    <div class="row"><button class="main" id="hug">Send a Virtual Hug 🤗</button></div>
+    <p class="row" aria-live="polite"><span>Hugs sent: <b id="count">0</b></span><span id="hugMsg"></span></p>
+  </div>
+</dialog>
+
+<script>
+/* ============ EDIT EVERYTHING HERE ============ */
+const CONFIG = {
+  name: "My Love",              // her name or nickname
+  myName: "Yours, always",      // your sign-off
+  musicFile: "music/song.mp3",  // your song file (exact name, capital/small letters matter)
+
+  letter: [                     // one line per paragraph
+    "Happy birthday. I wish I could be there to say it with my arms around you.",
+    "I may not be able to give you anything expensive. What I can give you is real: my loyalty, my time, and a love that doesn't get smaller with distance.",
+    "I choose you on the easy days and the hard ones, through bad signal, different schedules and every goodbye on a screen.",
+    "One day there will be no countdown, only you beside me. Until then, my heart is already there."
+  ],
+
+  openWhen: {
+    "When You Miss Me": "Close your eyes and take one slow breath. I'm missing you too. Call me, even if it's only to hear each other breathe.",
+    "When You're Tired": "You've done enough for today. Put it down, drink some water, and rest. I'm proud of you.",
+    "When We Fight": "I'm on your side, even when we disagree. It's us against the problem. Take the time you need, and let's talk.",
+    "When You Smile": "There it is. That smile is my favorite thing in the world. Send me a picture of it?"
+  },
+
+  // photo: put files in a "photos" folder. Missing photos show the symbol instead.
+  cards: [
+    {title:"A favorite moment", text:"The first call where neither of us wanted to hang up.", photo:"photos/1.jpg", icon:"♥"},
+    {title:"Our inside joke", text:"Write the one only the two of you understand.", photo:"photos/2.jpg", icon:"☺"},
+    {title:"When we meet", text:"I promise the longest hug, and I won't be the first to let go.", photo:"photos/3.jpg", icon:"✈"},
+    {title:"Also when we meet", text:"A real date: your favorite food, a long walk, and your hand in mine.", photo:"photos/4.jpg", icon:"✿"}
+  ],
+
+  wishTitle: "Make a wish",
+  wishText: "Mine is simple: your next birthday, in the same room, with me lighting the candles."
+};
+/* ============================================== */
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const make = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+const replayAnim = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+
+/* Typewriter greeting */
+const greeting = `Happy birthday, ${CONFIG.name}`;
+$("title").setAttribute("aria-label", greeting);
+if (calm) $("title").textContent = greeting;
+else { let i = 0; const type = () => { $("title").textContent = greeting.slice(0, ++i); if (i < greeting.length) setTimeout(type, 90); }; type(); }
+
+/* Open When */
+Object.entries(CONFIG.openWhen).forEach(([label, msg]) => {
+  const b = make("button", label);
+  b.setAttribute("aria-pressed", "false");
+  b.onclick = () => {
+    [...$("whens").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("note").textContent = msg;
+    replayAnim($("note"), "in");
+  };
+  $("whens").append(b);
+});
+
+/* Memory cards */
+CONFIG.cards.forEach(c => {
+  const card = make("article"), box = make("div"), img = new Image();
+  card.className = "glass reveal"; box.className = "photo";
+  img.alt = c.title; img.onerror = () => box.textContent = c.icon; img.src = c.photo;
+  box.append(img); card.append(box, make("h3", c.title), make("p", c.text));
+  $("cards").append(card);
+});
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("on")), {threshold:.15});
+  document.querySelectorAll(".reveal").forEach(e => io.observe(e));
+}
+
+/* Particles: hearts, sparkles, bokeh, lanterns, confetti */
+const cv = $("fx"), ctx = cv.getContext("2d");
+let parts = [], last = 0;
+const size = () => { cv.width = innerWidth; cv.height = innerHeight; };
+addEventListener("resize", size); size();
+const rand = (a,b) => a + Math.random() * (b - a);
+const add = (type, x, y, o={}) => parts.length < 350 && parts.push({type, x, y, vx:rand(-.3,.3), vy:rand(-1,-.3), s:rand(10,20), life:1, fade:.006, color:["#b8405e","#d9707f","#e8b86d"][rand(0,3)|0], ...o});
+function draw() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => (p.life -= p.fade) > 0);
+  for (const p of parts) {
+    p.x += p.vx; p.y += p.vy; if (p.type === "confetti") p.vy += .05;
+    ctx.globalAlpha = Math.min(1, p.life) * (p.type === "bokeh" ? .18 : .85);
+    ctx.fillStyle = p.color;
+    if (p.type === "heart") { ctx.font = p.s + "px serif"; ctx.fillText("♥", p.x, p.y); }
+    else if (p.type === "spark") { ctx.font = p.s + "px serif"; ctx.fillText("✦", p.x, p.y); }
+    else if (p.type === "confetti") ctx.fillRect(p.x, p.y, 6, 10);
+    else {
+      ctx.shadowColor = p.color; ctx.shadowBlur = 20; ctx.beginPath();
+      if (p.type === "lantern") ctx.ellipse(p.x, p.y, p.s*.7, p.s, 0, 0, 7);
+      else ctx.arc(p.x, p.y, p.s, 0, 7);
+      ctx.fill(); ctx.shadowBlur = 0;
+    }
+  }
+  requestAnimationFrame(draw);
+}
+if (!calm) {
+  draw();
+  setInterval(() => {
+    if (document.hidden) return;
+    add(Math.random() < .7 ? "heart" : "spark", rand(0,innerWidth), innerHeight + 20, {vy:rand(-1.2,-.5), fade:.003});
+    if (Math.random() < .5) add("bokeh", rand(0,innerWidth), rand(0,innerHeight), {s:rand(8,30), vy:-.15, fade:.003});
+  }, 350);
+  addEventListener("pointermove", e => {
+    if (Date.now() - last < 50) return;
+    last = Date.now();
+    add(Math.random() < .5 ? "heart" : "spark", e.clientX, e.clientY, {s:rand(8,14), fade:.025});
+  }, {passive:true});
+}
+/* Song: browsers only allow sound after a tap, so it starts on her first tap anywhere */
+const song = new Audio(CONFIG.musicFile);
+song.loop = true; song.volume = .6;
+const events = ["click","touchend","keydown"];
+const startSong = () => song.play().then(() => events.forEach(n => removeEventListener(n, startSong, true))).catch(() => {});
+events.forEach(n => addEventListener(n, startSong, true));
+let resume = false;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { resume = !song.paused; song.pause(); }
+  else if (resume) song.play().catch(() => {});
+});
+
+/* A little burst of love from every button */
+addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b || calm) return;
+  const r = b.getBoundingClientRect();
+  for (let i = 0; i < 14; i++) add(i % 3 ? "heart" : "spark", r.left + r.width/2, r.top + r.height/2, {vx:rand(-3,3), vy:rand(-3.5,.5), s:rand(10,18), fade:.022});
+});
+
+/* Letter and hugs */
+[...CONFIG.letter, CONFIG.myName].forEach(t => $("letterText").append(make("p", t)));
+let hugs = 0, opening;
+try { hugs = +localStorage.getItem("hugs") || 0; } catch {}
+$("count").textContent = hugs;
+$("openLetter").onclick = () => {
+  $("env").className = "env"; $("env").style.display = ""; $("letter").style.display = "none";
+  $("modal").showModal();
+  $("modal").append(cv);   // keeps hearts visible above the dialog
+  clearTimeout(opening);
+  opening = setTimeout(() => {
+    $("env").classList.add("opening");
+    opening = setTimeout(() => { $("env").style.display = "none"; $("letter").style.display = "block"; }, calm ? 0 : 1100);
+  }, calm ? 0 : 500);
+};
+$("close").onclick = () => $("modal").close();
+$("modal").addEventListener("close", () => { clearTimeout(opening); document.body.prepend(cv); });
+const hugLines = ["Got it. Squeezing you back.", "That one was warm.", "Holding you a little longer.", "Saved for when we meet."];
+$("hug").onclick = () => {
+  $("count").textContent = ++hugs;
+  try { localStorage.setItem("hugs", hugs); } catch {}
+  $("hugMsg").textContent = hugLines[(hugs-1) % hugLines.length];
+  replayAnim($("count"), "spin"); replayAnim($("letter"), "pulse");
+  navigator.vibrate?.([120, 80, 200]);   // not supported on iPhone
+  if (!calm) for (let i = 0; i < 40; i++) add("heart", innerWidth/2, innerHeight*.7, {vx:rand(-4,4), vy:rand(-6,1), fade:.012});
+};
+
+/* One last wish */
+$("wishTitle").textContent = CONFIG.wishTitle;
+$("wishText").textContent = CONFIG.wishText;
+function surprise() {
+  $("wish").style.display = "block";
+  replayAnim($("wish"), "in");
+  $("wish").scrollIntoView({block:"center"});
+  if (calm) return;
+  for (let i = 0; i < 90; i++) add("confetti", rand(0,innerWidth), rand(-200,0), {vy:rand(0,2), fade:.004});
+  for (let i = 0; i < 18; i++) add("lantern", rand(0,innerWidth), innerHeight + rand(0,200), {vy:rand(-1.8,-1), color:"#f0a95a", fade:.002});
+}
+$("wishBtn").onclick = () => { surprise(); $("wishBtn").hidden = true; };
+$("replay").onclick = () => { parts = []; surprise(); };
+</script>
+</body>
+</html>
